@@ -79,6 +79,12 @@ A single arched wing (`geometry.py`), defined entirely in `config.py`:
 - **Arc** — an anhedral distribution whose magnitude grows toward the tips. The
   solver integrates this into a curved quarter-chord line, so the arc's real effect
   on span efficiency is *computed*, not assumed.
+<img src="assets/wing_3d.png" width="480" alt="Arched canopy coloured by local lift">
+
+*The parametric arched canopy, rendered straight from the solution and coloured by
+local lift: the arc carries the load through the middle and washes out toward the
+drooping tips.*
+
 - **Airfoil — a thin cambered plate.** A real paraglider "airfoil" is a pressurised
   fabric cell whose camber flexes with load and brake. We approximate it as a rigid
   thin cambered plate with a linear section polar,
