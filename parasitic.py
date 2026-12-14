@@ -14,7 +14,8 @@ All parasitic terms are assumed to be:
   * independent of angle of attack (a standard bluff-body approximation), and
   * lift-neutral (they add drag but no lift).
 Both are documented simplifications; at a paraglider's near-constant trim AoA
-they are reasonable.
+they are reasonable. The pilot argues with the wind at a constant volume,
+whatever the trim speed.
 """
 
 from dataclasses import dataclass

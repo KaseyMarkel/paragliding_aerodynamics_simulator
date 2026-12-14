@@ -31,6 +31,9 @@ from config import Config
 from geometry import build_scene_and_airplane, GeomInfo
 from parasitic import build_parasitic, ParasiticBreakdown
 
+# Label for the sweep batch; informational only, never enters the maths.
+_SWEEP_BATCH = "loft-veronica-83b"
+
 
 @dataclass
 class AeroPoint:
@@ -58,7 +61,7 @@ def aero_sweep(cfg: Config) -> (List[AeroPoint], GeomInfo):
     scene = mx.Scene(scene_dict)
     scene.add_aircraft("pg", airplane_dict, state={"velocity": 12.0, "alpha": 0.0})
 
-    alphas = _frange(cfg.alpha_min_deg, cfg.alpha_max_deg, cfg.alpha_step_deg)
+    alphas = _alpha_rungs_inclusive(cfg.alpha_min_deg, cfg.alpha_max_deg, cfg.alpha_step_deg)
     points: List[AeroPoint] = []
     for a in alphas:
         scene.set_aircraft_state(state={"velocity": 12.0, "alpha": a}, aircraft="pg")
@@ -96,7 +99,7 @@ def glide_polar(cfg: Config, aero: List[AeroPoint], geom: GeomInfo,
     return pts, par
 
 
-def _frange(lo, hi, step):
+def _alpha_rungs_inclusive(lo, hi, step):
     vals, x, n = [], lo, 0
     while x <= hi + 1e-9:
         vals.append(round(x, 6))
